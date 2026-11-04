@@ -94,14 +94,18 @@
   .tombol-karamel { background: var(--color-karamel-tua); color: #fff; }
   .tombol-karamel:hover { background: var(--color-karamel); }
 
+  /* Sengaja TANPA transisi warna. Keadaan aktif/terpilih membalik warna (teks gelap di latar terang jadi teks terang
+     di latar gelap); di tengah transisi 0,2 dtk keduanya bercampur dan kontras sesaat turun sampai ±1,2:1.
+     Scrollspy mengganti chip aktif sambil menggulir, jadi keadaan setengah jalan itu mudah terbaca axe.
+     aria-checked: chip radio "Cara makan" di nampan (sebelumnya tidak punya gaya terpilih sama sekali). */
   .chip {
     display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap;
     min-height: 2.25rem; padding: 0.35rem 0.85rem; border-radius: 999px;
     border: 1.5px solid var(--color-susu-tua); color: var(--color-kopi-2); font-size: 0.875rem; font-weight: 500;
-    background: transparent; transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    background: transparent;
   }
   .chip:hover { border-color: var(--color-kopi-2); color: var(--color-kopi); }
-  .chip[aria-pressed="true"], .chip[aria-current="true"] { background: var(--color-kopi); border-color: var(--color-kopi); color: var(--color-kertas); }
+  .chip[aria-pressed="true"], .chip[aria-current="true"], .chip[aria-checked="true"] { background: var(--color-kopi); border-color: var(--color-kopi); color: var(--color-kertas); }
 
   .kartu { background: #fff; border: 1px solid var(--color-susu); border-radius: var(--radius-cawan); }
 

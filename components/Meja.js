@@ -31,10 +31,11 @@ export default function Meja({ className = '' }) {
       <button
         type="button"
         onClick={bukaNampan}
-        className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-1.5 px-3 text-sm font-semibold transition ${ada ? 'border-kopi bg-kopi text-kertas' : 'border-susu-tua text-kopi-2 hover:border-kopi'} ${className}`}
+        className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-1.5 px-3 text-sm font-semibold ${ada ? 'border-kopi bg-kopi text-kertas' : 'border-susu-tua text-kopi-2 hover:border-kopi'} ${className}`}
         aria-label={ada ? `Meja ${meja}, buka nampan untuk mengubah` : 'Isi nomor meja'}
       >
-        <IkonMeja className="h-4 w-4" />
+        {/* Ikon dihilangkan di bawah 338 px: di 320 px nama kedai + tombol ini lebih lebar 2 px dari layar. */}
+        <IkonMeja className="h-4 w-4 max-[338px]:hidden" />
         {ada ? `Meja ${meja}` : 'Nomor meja'}
       </button>
     </>
